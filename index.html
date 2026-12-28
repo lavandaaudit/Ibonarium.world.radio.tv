@@ -397,6 +397,53 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(224, 2, 121, 0.12);
     }
 
+    /* ============ SEPARATE RADIO / TV MENUS (v3) ============ */
+    /* Radio mini-player — only in radio mode */
+    body.mode-tv #player-card { display: none !important; }
+    /* TV control card — only in TV mode */
+    #tv-player-card { display: none; }
+    body.mode-tv #tv-player-card {
+      display: flex;
+      flex-direction: column;
+      border-color: rgba(0, 210, 255, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 210, 255, 0.10);
+    }
+    body.mode-tv #tv-player-card:hover {
+      border-color: rgba(0, 210, 255, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 210, 255, 0.18);
+    }
+    /* Catalog tabs per mode: Жанри = radio-only, Категорії = TV-only */
+    body.mode-tv .filter-tab[data-ftab="genres"] { display: none; }
+    body:not(.mode-tv) .filter-tab[data-ftab="cats"] { display: none; }
+    /* TV card action row */
+    .tv-card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .tv-card-action-btn {
+      flex: 1;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      background: rgba(0, 210, 255, 0.08);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .tv-card-action-btn:hover {
+      background: rgba(0, 210, 255, 0.18);
+      box-shadow: 0 0 14px rgba(0, 210, 255, 0.25);
+      transform: translateY(-1px);
+    }
+    .tv-card-action-btn svg { flex-shrink: 0; }
+
     .player-top-row {
       display: flex;
       align-items: center;
@@ -1745,6 +1792,73 @@
             </button>
             <input type="range" class="volume-range-slider" id="volume-slider" min="0" max="100" value="80" title="Гучність">
           </div>
+        </div>
+      </div>
+
+      <!-- 1b. TV Control Card — visible only in TV mode -->
+      <div class="glass-card player-card" id="tv-player-card">
+        <div class="player-top-row">
+          <div class="station-art-thumb" id="tv-card-art">
+            <svg class="station-art-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+              <path d="M8 21h8M12 18v3"></path>
+            </svg>
+          </div>
+
+          <div class="station-header-info">
+            <div class="station-meta">
+              <div class="station-title" id="tv-card-name">Оберіть телеканал</div>
+              <div class="station-country" id="tv-card-sub">Телеканали світу онлайн</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-controls-row">
+          <button class="control-btn" id="tv-card-prev-btn" title="Попередній канал">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line>
+            </svg>
+          </button>
+
+          <button class="main-play-btn" id="tv-card-play-btn" title="Відтворення / Пауза">
+            <svg id="tv-card-play-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </button>
+
+          <button class="control-btn" id="tv-card-next-btn" title="Наступний канал">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line>
+            </svg>
+          </button>
+
+          <div class="volume-group">
+            <button class="volume-icon-btn" id="tv-volume-mute-btn" title="Звук">
+              <svg id="tv-vol-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+            <input type="range" class="volume-range-slider" id="tv-volume-slider" min="0" max="100" value="80" title="Гучність відео">
+          </div>
+        </div>
+
+        <div class="tv-card-actions">
+          <button class="tv-card-action-btn" id="tv-card-show-btn" title="Відкрити / сховати ТБ-вікно">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+              <path d="M8 21h8"></path>
+            </svg>
+            <span>ТБ-вікно</span>
+          </button>
+          <button class="tv-card-action-btn" id="tv-card-fs-btn" title="Повний екран">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path>
+            </svg>
+            <span>Повний екран</span>
+          </button>
         </div>
       </div>
 
@@ -12897,9 +13011,11 @@
 
       videoEl.addEventListener('play', () => {
         state.isTvPlaying = true;
+        updateTvCard();
       });
       videoEl.addEventListener('pause', () => {
         state.isTvPlaying = false;
+        updateTvCard();
       });
     }
 
@@ -12968,6 +13084,7 @@
 
       updateRadarBeacon(channel.geo_lat, channel.geo_long);
       flyToCoordinates(channel.geo_lat, channel.geo_long);
+      updateTvCard();
     }
 
     function closeTvWindow() {
@@ -13622,6 +13739,14 @@
       state.catalog.search = '';
       switchFilterTab(newMode === 'tv' ? 'cats' : 'countries');
       applyCatalogFilter();
+      // Mode-specific hero subtitle + TV card sync
+      const heroSub = document.querySelector('.hero-subtitle');
+      if (heroSub) {
+        heroSub.textContent = newMode === 'tv'
+          ? 'Дивіться прямі трансляції телеканалів з усього світу — обирайте канал у списку або на глобусі.'
+          : 'Discover and stream live radio & television broadcasts from every corner of the world.';
+      }
+      updateTvCard();
     }
 
     function renderQuickPlaylist() {
@@ -13752,6 +13877,26 @@
           container.classList.toggle('collapsed');
         });
       }
+    }
+
+    // Sync the TV-mode control card (name, category, play state)
+    function updateTvCard() {
+      const nameEl = document.getElementById('tv-card-name');
+      const subEl = document.getElementById('tv-card-sub');
+      const playSvg = document.getElementById('tv-card-play-svg');
+      if (!nameEl || !playSvg) return;
+      const ch = state.activeTvChannel;
+      if (ch) {
+        nameEl.textContent = ch.name;
+        const cat = ch.category ? (CATEGORY_META[ch.category] || { ua: ch.category }).ua : '';
+        const cc = resolveCc(ch);
+        const isDup = !cc || !COUNTRY_META[cc] || ch.city === ch.country || ch.city === COUNTRY_META[cc].ua;
+        const city = (ch.city && !isDup) ? ch.city : '';
+        subEl.textContent = [cat, city, ch.country || ch.tags || 'Live TV'].filter(Boolean).join(' · ');
+      }
+      playSvg.innerHTML = state.isTvPlaying
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
+        : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
     }
 
     function updateUIState() {
@@ -14385,6 +14530,54 @@
       // Mode Switcher buttons
       document.getElementById('mode-btn-radio').addEventListener('click', () => switchMode('radio'));
       document.getElementById('mode-btn-tv').addEventListener('click', () => switchMode('tv'));
+
+      // TV control card (TV-mode menu) bindings
+      document.getElementById('tv-card-prev-btn').addEventListener('click', playPrev);
+      document.getElementById('tv-card-next-btn').addEventListener('click', playNext);
+      document.getElementById('tv-card-play-btn').addEventListener('click', togglePlay);
+      const tvVolSlider = document.getElementById('tv-volume-slider');
+      tvVolSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value) / 100;
+        state.volume = val;
+        const videoEl = document.getElementById('tv-video-element');
+        if (videoEl) videoEl.volume = val;
+        if (state.audio) state.audio.volume = val;
+        const radioSlider = document.getElementById('volume-slider');
+        if (radioSlider) radioSlider.value = e.target.value;
+      });
+      document.getElementById('tv-volume-mute-btn').addEventListener('click', () => {
+        const videoEl = document.getElementById('tv-video-element');
+        const radioSlider = document.getElementById('volume-slider');
+        if (state.volume > 0) {
+          state._prevVol = state.volume;
+          state.volume = 0;
+          tvVolSlider.value = 0;
+          if (radioSlider) radioSlider.value = 0;
+        } else {
+          state.volume = state._prevVol || 0.8;
+          tvVolSlider.value = state.volume * 100;
+          if (radioSlider) radioSlider.value = state.volume * 100;
+        }
+        if (state.audio) state.audio.volume = state.volume;
+        if (videoEl) videoEl.volume = state.volume;
+      });
+      document.getElementById('tv-card-show-btn').addEventListener('click', () => {
+        const tvWindow = document.getElementById('floating-tv-window');
+        if (tvWindow.classList.contains('active')) {
+          closeTvWindow();
+        } else if (state.activeTvChannel) {
+          playTvChannel(state.activeTvChannel);
+        }
+      });
+      document.getElementById('tv-card-fs-btn').addEventListener('click', () => {
+        const tvWindow = document.getElementById('floating-tv-window');
+        if (!tvWindow.classList.contains('active') && state.activeTvChannel) {
+          playTvChannel(state.activeTvChannel);
+        }
+        const videoEl = document.getElementById('tv-video-element');
+        if (videoEl.requestFullscreen) videoEl.requestFullscreen();
+        else if (videoEl.webkitRequestFullscreen) videoEl.webkitRequestFullscreen();
+      });
 
       // TV window controls
       document.getElementById('tv-btn-close').addEventListener('click', closeTvWindow);
