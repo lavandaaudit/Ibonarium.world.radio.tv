@@ -1,3 +1,26 @@
+# Ibonarium World Radio & TV — оновлення v4: Куба 🇨🇺 (розширення)
+
+Дата: 2026-12-28. Оновлений файл: **index.html** (логотип 1.png без змін).
+
+## 1. ТВ Куби:official-джерело замість ретранслятора з рекламою
+- **Cubavisión Internacional** — прибрано сторонній ретранслятор `90.183.52.46` (Чехія, вставляв рекламу і не працював).
+- Замість нього — **офіційна трансляція ICRT через офіційний плеєр teveo.cu**, вбудована в застосунок (iframe). Потік перевірено: HLS 720p живий, доступний з-за кордону.
+- Технічно: прямий HLS `cdn.teveo.cu` вимагає заголовок `Referer: https://teveo.cu/`, який браузерна сторінка підставити не може — тому офіційний сигнал граємо через вбудований плеєр самого teveo (там Referer правильний сам собою).
+- У ТВ-плеєр додано підтримку каналів з `iframe_url`: плаваюче ТБ-вікно, «ТБ-вікно» та повний екран працюють як і раніше; PiP-кнопка для таких каналів не активна (використовуйте повний екран).
+- **Prensa Latina TV** залишається як є (працює).
+
+## 2. Радіо Куби: 12 → 29 станцій (усі офіційні, ICRT)
+Додано **17 станцій** з офіційного каталогу кубинської платформи teveo.cu (потоки через перевірені проксі, HTTP 200 + аудіодані з-за кордону):
+- **Національні**: Radio Taíno, Radio COCO (новини/спорт), Radio Metropolitana, Radio Ciudad de La Habana, Radio Enciclopedia, **Prensa Latina Radio** (офіційне радіо агентства Prensa Latina).
+- **Провінційні та міські**: Radio CMHW (Santa Clara), Radio Guamá (Pinar del Río), Radio Ciudad del Mar (Cienfuegos), Radio 26 (Matanzas), Radio Angulo CMKO (Holguín), Radio CMKC (Santiago de Cuba), Radio Bayamo CMKX (Granma), Radio Camagüey CMHC, Radio Victoria CMLL (Las Tunas), Radio Artemisa, Radio Jaruco (Mayabeque), Radio Sagua la Grande.
+- Перевірені, але зараз офлайн (не додані): Radio Cadena Habana, Radio Holguín CMKE, Radio Siboney, Radio Sancti Spíritus.
+
+## 3. Чому тільки ці ТВ-канали Куби
+- Офіційні національні канали ICRT — **Canal Caribe (новини), Cubavisión, Tele Rebelde, Multivisión** — мають сигнали лише на `cdn.teveo.cu`, який **геоблокує всі IP поза Кубою** (перевірено: HTTP 403 з-за кордону навіть з правильним Referer). Додати їх з-за меж Куби технічно неможливо без відображення з кубинського IP.
+- Офіційні закордонні сигнали Куби, які працюють по всьому світу: **Prensa Latina TV** (новини 24/7) і **Cubavisión Internacional** (загальний канал для закордону) — обидва тепер у застосунку.
+
+---
+
 # Ibonarium World Radio & TV — що оновлено (v2)
 
 Дата: 2026-12-28. Оновлений файл: **index.html** (логотип 1.png без змін).

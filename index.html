@@ -984,6 +984,15 @@
       outline: none;
     }
 
+    /* Офіційний iframe-плеєр каналу (напр. Cubavisión Internacional через teveo.cu) */
+    .tv-video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000000;
+      outline: none;
+    }
+
     /* Search & Full Catalog Modal */
     .modal-overlay {
       position: fixed;
@@ -1686,6 +1695,7 @@
       </div>
       <div class="tv-video-container">
         <video id="tv-video-element" playsinline controls autoplay></video>
+        <iframe id="tv-iframe-element" style="display:none" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Офіційний плеєр каналу"></iframe>
       </div>
     </div>
 
@@ -2488,6 +2498,240 @@
         geo_lat: 21.42,
         geo_long: -77.90,
         badgeType: 'dark',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-taino',
+        name: 'Radio Taíno',
+        country: 'Cuba',
+        city: 'Havana',
+        tags: 'News · Variety · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/3MCwWg3V',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/3MCwWg3V',
+        geo_lat: 23.11,
+        geo_long: -82.37,
+        badgeType: 'blue',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-coco',
+        name: 'Radio COCO',
+        country: 'Cuba',
+        city: 'Havana',
+        tags: 'News · Sports · Куба',
+        url: 'https://securestreams7.autopo.st/?uri=https://icecast.teveo.cu/fvc4RVRz',
+        url_resolved: 'https://securestreams7.autopo.st/?uri=https://icecast.teveo.cu/fvc4RVRz',
+        geo_lat: 23.10,
+        geo_long: -82.40,
+        badgeType: 'orange',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-metropolitana',
+        name: 'Radio Metropolitana',
+        country: 'Cuba',
+        city: 'Havana',
+        tags: 'News · Culture · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/ktW3mW74',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/ktW3mW74',
+        geo_lat: 23.11,
+        geo_long: -82.41,
+        badgeType: 'cyan',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-ciudad-habana',
+        name: 'Radio Ciudad de La Habana',
+        country: 'Cuba',
+        city: 'Havana',
+        tags: 'News · Talk · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/g73XCjCH',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/g73XCjCH',
+        geo_lat: 23.12,
+        geo_long: -82.38,
+        badgeType: 'blue',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-enciclopedia',
+        name: 'Radio Enciclopedia',
+        country: 'Cuba',
+        city: 'Havana',
+        tags: 'Culture · Classical · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/9Rnrbjzq',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/9Rnrbjzq',
+        geo_lat: 23.14,
+        geo_long: -82.42,
+        badgeType: 'cyan',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-cmhw',
+        name: 'Radio CMHW (Santa Clara)',
+        country: 'Cuba',
+        city: 'Santa Clara',
+        tags: 'News · Music · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/TsxMM94R',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/TsxMM94R',
+        geo_lat: 22.41,
+        geo_long: -79.96,
+        badgeType: 'orange',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-guama',
+        name: 'Radio Guamá',
+        country: 'Cuba',
+        city: 'Pinar del Río',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/ngcdcV3k',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/ngcdcV3k',
+        geo_lat: 22.42,
+        geo_long: -83.69,
+        badgeType: 'blue',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-ciudad-mar',
+        name: 'Radio Ciudad del Mar',
+        country: 'Cuba',
+        city: 'Cienfuegos',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/CL7jRXqn',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/CL7jRXqn',
+        geo_lat: 22.15,
+        geo_long: -80.45,
+        badgeType: 'cyan',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-26',
+        name: 'Radio 26 (Matanzas)',
+        country: 'Cuba',
+        city: 'Matanzas',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/LsxKNz7b',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/LsxKNz7b',
+        geo_lat: 23.04,
+        geo_long: -81.58,
+        badgeType: 'orange',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-angulo',
+        name: 'Radio Angulo CMKO (Holguín)',
+        country: 'Cuba',
+        city: 'Holguín',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/hmVcdgM7',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/hmVcdgM7',
+        geo_lat: 20.89,
+        geo_long: -76.26,
+        badgeType: 'blue',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-cmkc',
+        name: 'Radio CMKC (Santiago de Cuba)',
+        country: 'Cuba',
+        city: 'Santiago de Cuba',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/C9vVPN7h',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/C9vVPN7h',
+        geo_lat: 20.02,
+        geo_long: -75.82,
+        badgeType: 'cyan',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-bayamo',
+        name: 'Radio Bayamo CMKX',
+        country: 'Cuba',
+        city: 'Bayamo',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/7hdNcTbM',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/7hdNcTbM',
+        geo_lat: 20.38,
+        geo_long: -77.11,
+        badgeType: 'orange',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-camaguey',
+        name: 'Radio Camagüey CMHC',
+        country: 'Cuba',
+        city: 'Camagüey',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/3gnbjHVF',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/3gnbjHVF',
+        geo_lat: 21.38,
+        geo_long: -77.92,
+        badgeType: 'blue',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-victoria',
+        name: 'Radio Victoria CMLL (Las Tunas)',
+        country: 'Cuba',
+        city: 'Las Tunas',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/P77NJX4X',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/P77NJX4X',
+        geo_lat: 20.96,
+        geo_long: -76.95,
+        badgeType: 'cyan',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-artemisa',
+        name: 'Radio Artemisa',
+        country: 'Cuba',
+        city: 'Artemisa',
+        tags: 'News · General · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/9HzjRcjX',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/9HzjRcjX',
+        geo_lat: 22.75,
+        geo_long: -82.77,
+        badgeType: 'orange',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-jaruco',
+        name: 'Radio Jaruco (Mayabeque)',
+        country: 'Cuba',
+        city: 'Jaruco',
+        tags: 'News · Local · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/KH9tVwrC',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/KH9tVwrC',
+        geo_lat: 22.99,
+        geo_long: -81.85,
+        badgeType: 'blue',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-sagua',
+        name: 'Radio Sagua la Grande',
+        country: 'Cuba',
+        city: 'Sagua la Grande',
+        tags: 'News · Local · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/wHm3qrMx',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://icecast.teveo.cu/wHm3qrMx',
+        geo_lat: 22.80,
+        geo_long: -80.33,
+        badgeType: 'cyan',
+        badgeText: '🇨🇺'
+      },
+      {
+        stationuuid: 'cu-radio-prensa-latina',
+        name: 'Prensa Latina Radio',
+        country: 'Cuba',
+        city: 'Havana',
+        tags: 'News · International · Куба',
+        url: 'https://theonestopradio.com/stream?url=https://cdn4.onstream.audio:9267/stream',
+        url_resolved: 'https://theonestopradio.com/stream?url=https://cdn4.onstream.audio:9267/stream',
+        geo_lat: 23.1136,
+        geo_long: -82.3666,
+        badgeType: 'orange',
         badgeText: '🇨🇺'
       }
     ]
@@ -7256,7 +7500,9 @@
         tags: 'General · Cuba',
         category: 'General',
         cc: 'CU',
-        stream_url: 'http://90.183.52.46:4000/play/a04a/index.m3u8',
+        // Офіційна трансляція ICRT через офіційний плеєр teveo.cu (працює по всьому світу).
+        // Прямий HLS cdn.teveo.cu вимагає Referer: https://teveo.cu/ — можливий лише всередині iframe.
+        iframe_url: 'https://teveo.cu/live/video/AKDdWvMTYzfsfnNJ/embed?auto=true',
         geo_lat: 23.1136, geo_long: -82.3666,
         badgeType: 'blue', badgeText: '🇨🇺'
       },
@@ -13062,6 +13308,29 @@
       countryEl.textContent = channel.country ? `${channel.city || ''} ${channel.country}` : 'Live TV';
       tvWindow.classList.add('active');
 
+      const iframeEl = document.getElementById('tv-iframe-element');
+
+      if (channel.iframe_url) {
+        // Офіційний вбудований плеєр каналу (iframe) — обходимо реферер/гео-обмеження CDN
+        if (state.hlsPlayer) {
+          state.hlsPlayer.destroy();
+          state.hlsPlayer = null;
+        }
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.load();
+        videoEl.style.display = 'none';
+        iframeEl.style.display = 'block';
+        iframeEl.src = channel.iframe_url;
+        state.isTvPlaying = true;
+        updateTvCard();
+        return;
+      }
+
+      iframeEl.style.display = 'none';
+      iframeEl.removeAttribute('src');
+      videoEl.style.display = '';
+
       const streamUrl = channel.stream_url || channel.url;
 
       if (Hls.isSupported() && streamUrl.includes('.m3u8')) {
@@ -13092,6 +13361,11 @@
       tvWindow.classList.remove('active');
       const videoEl = document.getElementById('tv-video-element');
       videoEl.pause();
+      const iframeEl = document.getElementById('tv-iframe-element');
+      if (iframeEl) {
+        iframeEl.removeAttribute('src');
+        iframeEl.style.display = 'none';
+      }
       if (state.hlsPlayer) {
         state.hlsPlayer.destroy();
         state.hlsPlayer = null;
@@ -13111,6 +13385,8 @@
         }
       } else {
         const videoEl = document.getElementById('tv-video-element');
+        // Канал з офіційним iframe-плеєром керує відтворенням сам (кнопки мають власні контроли)
+        if (state.activeTvChannel && state.activeTvChannel.iframe_url) return;
         if (videoEl.paused) videoEl.play();
         else videoEl.pause();
       }
@@ -14574,17 +14850,21 @@
         if (!tvWindow.classList.contains('active') && state.activeTvChannel) {
           playTvChannel(state.activeTvChannel);
         }
+        const iframeEl = document.getElementById('tv-iframe-element');
         const videoEl = document.getElementById('tv-video-element');
-        if (videoEl.requestFullscreen) videoEl.requestFullscreen();
-        else if (videoEl.webkitRequestFullscreen) videoEl.webkitRequestFullscreen();
+        const target = (state.activeTvChannel && state.activeTvChannel.iframe_url) ? iframeEl : videoEl;
+        if (target.requestFullscreen) target.requestFullscreen();
+        else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
       });
 
       // TV window controls
       document.getElementById('tv-btn-close').addEventListener('click', closeTvWindow);
       document.getElementById('tv-btn-fullscreen').addEventListener('click', () => {
+        const iframeEl = document.getElementById('tv-iframe-element');
         const videoEl = document.getElementById('tv-video-element');
-        if (videoEl.requestFullscreen) videoEl.requestFullscreen();
-        else if (videoEl.webkitRequestFullscreen) videoEl.webkitRequestFullscreen();
+        const target = (state.activeTvChannel && state.activeTvChannel.iframe_url) ? iframeEl : videoEl;
+        if (target.requestFullscreen) target.requestFullscreen();
+        else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
       });
       document.getElementById('tv-btn-pip').addEventListener('click', async () => {
         const videoEl = document.getElementById('tv-video-element');
